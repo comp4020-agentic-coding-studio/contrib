@@ -1,0 +1,9 @@
+{
+  "name": "contrib",
+  "version": "0.1.0",
+  "description": "Skills contributed by COMP4020/COMP8020 students: useful things the cohort built and wanted to share. Carries no marks.",
+  "author": {
+    "name": "COMP4020 students and teaching team",
+    "url": "https://comp.anu.edu.au/courses/comp4020-agentic-coding-studio/"
+  }
+}

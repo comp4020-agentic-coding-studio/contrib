@@ -1,0 +1,15 @@
+{
+  "name": "comp4020-contrib",
+  "description": "Skills contributed by COMP4020/COMP8020 students, reviewed and merged by the teaching team",
+  "owner": {
+    "name": "COMP4020 teaching team",
+    "url": "https://comp.anu.edu.au/courses/comp4020-agentic-coding-studio/"
+  },
+  "plugins": [
+    {
+      "name": "contrib",
+      "source": "./comp4020-contrib",
+      "description": "Skills contributed by COMP4020/COMP8020 students, reviewed and merged by the teaching team"
+    }
+  ]
+}
