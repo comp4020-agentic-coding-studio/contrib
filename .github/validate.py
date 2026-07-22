@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "comp4020-contrib" / "skills"
 NAME_RE = re.compile(r"^[a-z][a-z0-9-]*$")
+H1_RE = re.compile(r"^#[ \t]+(.+?)[ \t]*$", re.MULTILINE)
 
 errors: list[str] = []
 
@@ -65,6 +66,19 @@ def parse_frontmatter(text: str) -> dict[str, str] | None:
     return fields
 
 
+def slugify(text: str) -> str:
+    """Lowercase, non-alphanumerics collapsed to single hyphens, trimmed."""
+    return re.sub(r"[^a-z0-9]+", "-", text.strip().lower()).strip("-")
+
+
+def skill_body(text: str) -> str:
+    """The markdown after the closing frontmatter `---` line."""
+    end = text.find("\n---", 4)
+    rest = text[end + 4 :]
+    newline = rest.find("\n")
+    return rest[newline + 1 :] if newline != -1 else ""
+
+
 def check_skill(skill_dir: Path) -> None:
     md = skill_dir / "SKILL.md"
     if not md.is_file():
@@ -74,7 +88,8 @@ def check_skill(skill_dir: Path) -> None:
     if not NAME_RE.match(skill_dir.name):
         error(md, f"directory name '{skill_dir.name}' must be lowercase-hyphenated")
 
-    fields = parse_frontmatter(md.read_text())
+    text = md.read_text()
+    fields = parse_frontmatter(text)
     if fields is None:
         error(md, "no YAML frontmatter (must open with a --- block)")
         return
@@ -90,6 +105,17 @@ def check_skill(skill_dir: Path) -> None:
         error(md, "frontmatter is missing `description:`")
     elif len(description) < 40:
         error(md, "description is too short — say when the skill should be used")
+
+    body = skill_body(text)
+    heading = H1_RE.search(body)
+    if heading is None:
+        error(md, "body has no top-level `# ` heading")
+    elif slugify(heading.group(1)) != skill_dir.name:
+        error(
+            md,
+            f"heading '# {heading.group(1)}' does not match directory "
+            f"'{skill_dir.name}' (compared slugified)",
+        )
 
 
 def main() -> int:

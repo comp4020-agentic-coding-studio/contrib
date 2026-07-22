@@ -46,7 +46,9 @@ Then the skill body: what to do, in the imperative, addressed to the agent.
 
 Rules the CI check enforces, so you may as well get them right first:
 
-- the directory name, the `name:` field, and the heading should agree
+- the directory name, the `name:` field, and the first `# ` heading in the body
+  should agree — the heading can be title case (`# Pick a name`), CI compares it
+  slugified against the directory name
 - `name:` is lowercase, hyphenated, no spaces
 - `description:` is non-empty and says **when to use the skill**, not just what
   it does
