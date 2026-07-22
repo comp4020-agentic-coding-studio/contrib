@@ -31,6 +31,15 @@ optional, and it will be empty until someone contributes something.
 
 ## Install
 
+From any Claude Code session:
+
+```
+/plugin marketplace add comp4020-agentic-coding-studio/contrib
+/plugin install contrib@comp4020-contrib
+```
+
+Or from the shell:
+
 ```sh
 claude plugin marketplace add comp4020-agentic-coding-studio/contrib
 claude plugin install contrib@comp4020-contrib
