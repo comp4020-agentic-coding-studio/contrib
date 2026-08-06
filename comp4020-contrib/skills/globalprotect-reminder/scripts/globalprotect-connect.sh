@@ -1,32 +1,4 @@
 #!/bin/bash
-# SessionStart hook: remind about GlobalProtect VPN only when it's actually
-# disconnected.
-#
-# Why: the course proxy (ANTHROPIC_BASE_URL, strproxy.comp.anu.edu.au) sits
-# behind the ANU network, so a session that starts off-VPN fails on its
-# first API call. This hook runs before that first call and warns you first.
-#
-# Status source: GlobalProtect's own event log, not ifconfig. An earlier
-# version checked for a utun interface holding a 10.x address, but that gave
-# a false "connected" report — a stale utun interface can keep its address
-# even after the tunnel itself has dropped. The daemon's own log
-# (pan_gp_event.log) logs authoritative state transitions
-# ("...tunnel creation finished...", "Tunnel is down due to disconnection.")
-# and is readable by the owning user without sudo, so we take the last such
-# line as ground truth. If the log is missing or has neither marker, we
-# don't know — default to showing the reminder rather than risk a false
-# "connected".
-#
-# This is intentionally read-only: no menu-bar clicking. GlobalProtect on
-# macOS is menu-bar only (zero app windows), so driving it means scripting
-# the menu-bar dropdown via System Events, which triggers a real "X wants to
-# control GlobalProtect" Automation dialog on screen — that repeatedly
-# interrupted the terminal session that launched it in testing.
-#
-# macOS only. The log path and its exact wording are specific to the
-# GlobalProtect macOS client (tested on 6.2.x); a version bump could change
-# the log text and silently break detection back to the "unknown" branch,
-# which still reminds you — it just can't confirm you're actually connected.
 
 APP="/Applications/GlobalProtect.app"
 LOG="/Library/Logs/PaloAltoNetworks/GlobalProtect/pan_gp_event.log"
