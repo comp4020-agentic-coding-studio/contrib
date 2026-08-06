@@ -1,12 +1,14 @@
 ---
 name: globalprotect-reminder
 description:
-  Installs a SessionStart hook that reminds a COMP4020/COMP8020 student on
-  macOS if GlobalProtect VPN looks disconnected — the strproxy API calls this
-  course relies on sit behind the ANU network, so a session started off-VPN
-  fails on its first request. Use when the user asks to be reminded about
-  GlobalProtect, wants a VPN check on session start, or has hit Claude Code
-  errors that turned out to be caused by a dropped VPN connection.
+  One-time setup: installs a SessionStart hook that checks GlobalProtect VPN
+  on macOS and reminds the student if it looks disconnected — needed because
+  strproxy sits behind the ANU network, so a session started off-VPN fails on
+  its first request. The skill itself just does the install; the hook it
+  leaves behind is what runs the check every session after that. Use when a
+  student wants to set up a VPN check on session start, or has hit a Claude
+  Code error that turned out to be a dropped VPN connection and wants it
+  caught earlier next time.
 allowed-tools: Bash, Read, Edit, Write
 ---
 
